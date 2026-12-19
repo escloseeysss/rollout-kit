@@ -1,0 +1,12 @@
+# Keep the demo image for a reproducible render. Supply your own at deploy time.
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 12
+  targetCPUPercent: 65
+pdb:
+  minAvailable: 2
+resources:
+  cpuRequestMillis: 250
+  memoryRequestMi: 128
+  memoryLimitMi: 256

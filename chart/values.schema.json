@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image", "port", "replicas", "env", "health", "resources", "autoscaling", "pdb"],
+  "properties": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "digest"],
+      "properties": {
+        "repository": {"type": "string", "pattern": "^([a-z0-9.-]+(:[0-9]+)?/)?[a-z0-9][a-z0-9._/-]*$"},
+        "tag": {"type": "string", "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}$"},
+        "digest": {"type": "string", "pattern": "^(sha256:[a-f0-9]{64})?$"}
+      }
+    },
+    "port": {"type": "integer", "minimum": 1024, "maximum": 65535},
+    "replicas": {"$ref": "#/definitions/positive"},
+    "env": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+      "additionalProperties": {"type": "string"}
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readinessPath", "livenessPath"],
+      "properties": {
+        "readinessPath": {"$ref": "#/definitions/path"},
+        "livenessPath": {"$ref": "#/definitions/path"}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpuRequestMillis", "memoryRequestMi", "memoryLimitMi"],
+      "properties": {
+        "cpuRequestMillis": {"$ref": "#/definitions/positive"},
+        "memoryRequestMi": {"$ref": "#/definitions/positive"},
+        "memoryLimitMi": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "autoscaling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "minReplicas", "maxReplicas", "targetCPUPercent"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "minReplicas": {"$ref": "#/definitions/positive"},
+        "maxReplicas": {"$ref": "#/definitions/positive"},
+        "targetCPUPercent": {"type": "integer", "minimum": 1, "maximum": 100}
+      }
+    },
+    "pdb": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "minAvailable"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "minAvailable": {"$ref": "#/definitions/positive"}
+      }
+    }
+  },
+  "definitions": {
+    "positive": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "path": {"type": "string", "pattern": "^/\\S*$"}
+  }
+}

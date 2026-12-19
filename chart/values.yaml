@@ -1,0 +1,27 @@
+image:
+  repository: hashicorp/http-echo
+  tag: "1.0.0"
+  digest: ""
+
+port: 5678
+replicas: 2
+env: {}
+
+health:
+  readinessPath: /
+  livenessPath: /
+
+resources:
+  cpuRequestMillis: 100
+  memoryRequestMi: 64
+  memoryLimitMi: 128
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUPercent: 70
+
+pdb:
+  enabled: true
+  minAvailable: 1

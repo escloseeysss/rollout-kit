@@ -1,0 +1,8 @@
+apiVersion: v2
+name: rollout-kit
+description: A small HTTP workload chart with checked rollout and disruption budgets
+type: application
+version: 0.1.0
+kubeVersion: ">=1.25.0-0"
+home: https://github.com/escloseeysss/rollout-kit
+icon: https://raw.githubusercontent.com/escloseeysss/rollout-kit/main/assets/icon.svg

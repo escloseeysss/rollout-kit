@@ -1,0 +1,35 @@
+name: Chart tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - helm: 3.19.0
+            sha256: a7f81ce08007091b86d8bd696eb4d86b8d0f2e1b9f6c714be62f82f96a594496
+          - helm: 4.1.1
+            sha256: 5d4c7623283e6dfb1971957f4b755468ab64917066a8567dd50464af298f4031
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install test tools
+        working-directory: ${{ runner.temp }}
+        env:
+          VERSION: ${{ matrix.helm }}
+          CHECKSUM: ${{ matrix.sha256 }}
+        run: |
+          curl -fsSL --retry 3 "https://get.helm.sh/helm-v${VERSION}-linux-amd64.tar.gz" -o helm.tgz
+          echo "$CHECKSUM  helm.tgz" | sha256sum --check
+          tar -xzf helm.tgz linux-amd64/helm
+          echo "$RUNNER_TEMP/linux-amd64" >> "$GITHUB_PATH"
+          ruby -rminitest -e 'exit' || gem install --user-install --no-document minitest -v 5.25.5
+      - run: make test

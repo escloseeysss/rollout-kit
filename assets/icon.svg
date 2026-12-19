@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <title>Rollout Kit</title>
+  <rect width="160" height="160" rx="32" fill="#101e33"/>
+  <g stroke="#7bbaff" stroke-width="4" stroke-linejoin="round">
+    <path d="M22 94L80 65L138 94V108L80 137L22 108Z" fill="#17283c"/>
+    <path d="M22 94L80 123L138 94M80 123V137" fill="none"/>
+    <path d="M37 45L80 24L123 45V88L80 109L37 88Z" fill="#142137"/>
+    <path d="M37 45L80 66L123 45L80 24Z" fill="#7bbaff"/>
+    <path d="M80 66V109M45 62L59 69" fill="none"/>
+  </g>
+</svg>

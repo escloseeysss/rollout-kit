@@ -1,0 +1,7 @@
+replicas: 1
+pdb:
+  enabled: false
+resources:
+  cpuRequestMillis: 50
+  memoryRequestMi: 32
+  memoryLimitMi: 64
