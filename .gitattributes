@@ -1,0 +1,2 @@
+chart/templates/*.yaml linguist-language=gotmpl
+chart/templates/*.tpl linguist-language=gotmpl
