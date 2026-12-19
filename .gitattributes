@@ -1,2 +1,4 @@
-chart/templates/*.yaml linguist-language=gotmpl
-chart/templates/*.tpl linguist-language=gotmpl
+chart/templates/*.yaml linguist-language=gotmpl linguist-detectable
+chart/templates/*.tpl linguist-language=gotmpl linguist-detectable
+chart/*.yaml linguist-detectable
+examples/*.yaml linguist-detectable
